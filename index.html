@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>आयकर गणना प्रपत्र 2026-27</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mu:#5d6772;--bd:#d5d9df;--ac:#1d5fd1;--acx:#fff;--in:#fffbe0;--ok:#0b7a43}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--tx:#eceff3;--mu:#9aa4af;--bd:#343b44;--ac:#6ea0ff;--acx:#0d1a33;--in:#2b2a14;--ok:#4cc38a}}
+:root[data-theme="dark"]{--bg:#14171b;--card:#1d2127;--tx:#eceff3;--mu:#9aa4af;--bd:#343b44;--ac:#6ea0ff;--acx:#0d1a33;--in:#2b2a14;--ok:#4cc38a}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans Devanagari",system-ui,Arial,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.35rem;margin:6px 0 2px}h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mu);font-size:.9rem;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:2px}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit}
+button{padding:11px 16px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font:inherit;font-weight:600;cursor:pointer}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:left}
+th{font-size:.8rem;background:var(--bg)}
+.sc td input{min-width:84px;padding:6px}
+.hint{font-size:.85rem;color:var(--mu);margin:6px 0 0}
+.r{text-align:right}.b{font-weight:700}
+#sheet table td:first-child{width:40px}
+#sheet h3,#sheet p{text-align:center;margin:2px 0}
+.big{font-size:1.1rem;color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sig{display:flex;justify-content:space-between;margin-top:46px}
+@media print{
+:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#000;--bd:#555;--ok:#000;padding:0}
+.noprint{display:none!important}.w{padding:0;max-width:none}.c{border:0;padding:0}
+body{font-size:12px}th{background:#eee}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="noprint">
+<h1>आयकर गणना प्रपत्र (वित्तीय वर्ष 2026-27)</h1>
+<div class="sub">नई कर व्यवस्था (New Regime) · राजस्थान राज्य कर्मचारियों के लिए। पीले खाने भरें, नीचे गणना अपने आप बनेगी, फिर “प्रिंट” दबाएँ।</div>
+
+<div class="c"><h2>📂 सबसे आसान: अपनी GA55 फ़ाइल अपलोड करें</h2>
+<p class="hint" style="margin:0 0 8px">IFMS से मिली GA55 / GA55A की PDF (या Excel) चुनें। वेतन, एरियर, बोनस, आयकर कटौती, नाम और PAN अपने आप भर जाएँगे। फ़ाइल कहीं भेजी नहीं जाती, आपके फ़ोन/कंप्यूटर में ही पढ़ी जाती है।</p>
+<input id="gf" type="file" accept=".pdf,.xlsx,.xls,.csv" onchange="up(this)">
+<p id="um" class="hint" style="color:var(--ok)"></p></div>
+
+<div class="c"><h2>1. आपका विवरण</h2>
+<div class="g">
+<div><label>कार्यालय का नाम</label><input id="off" placeholder="जैसे: राजकीय उ.मा.वि. ..."></div>
+<div><label>कर्मचारी का नाम</label><input id="nm"></div>
+<div><label>पद</label><input id="pst"></div>
+<div><label>PAN</label><input id="pan" maxlength="10" style="text-transform:uppercase"></div>
+</div></div>
+
+<div class="c"><h2>2. मासिक वेतन (मार्च 2026 से फरवरी 2027)</h2>
+<div class="g">
+<div><label>मार्च 2026 का मूल वेतन</label><input id="qb" type="number" inputmode="numeric"></div>
+<div><label>वेतन वृद्धि किस माह से</label><select id="qm"><option value="1">अप्रैल</option><option value="2">मई</option><option value="3">जून</option><option value="4" selected>जुलाई</option><option value="5">अगस्त</option><option value="6">सितम्बर</option><option value="7">अक्टूबर</option><option value="8">नवम्बर</option><option value="9">दिसम्बर</option><option value="10">जनवरी</option><option value="11">फरवरी</option><option value="12">वृद्धि नहीं</option></select></div>
+<div><label>वृद्धि के बाद का मूल वेतन</label><input id="qn" type="number" inputmode="numeric"></div>
+<div><label>महंगाई भत्ता (DA) %</label><input id="qd" type="number" inputmode="decimal" placeholder="जैसे 58"></div>
+<div><label>HRA %</label><input id="qh" type="number" inputmode="decimal" placeholder="जैसे 10"></div>
+</div>
+<div class="row"><button onclick="qf()">नीचे की तालिका अपने आप भरें</button></div>
+<p class="hint">तालिका भरने के बाद किसी भी माह की राशि सीधे बदल सकते हैं (जैसे DA बढ़ने पर)। अपनी वेतन पर्ची (GA55 / पे-स्लिप) से मिलान करें।</p>
+<div class="sc" style="margin-top:10px"><table id="mt"></table></div></div>
+
+<div class="c"><h2>3. एरियर, अन्य आय और कटौतियाँ (वार्षिक राशि, नहीं है तो खाली छोड़ें)</h2>
+<div class="g">
+<div><label>DA/वेतन एरियर, सरेंडर, बोनस का कुल योग</label><input id="arr" type="number" inputmode="numeric"></div>
+<div><label>धारा 10(14) के कर-मुक्त भत्ते</label><input id="ex" type="number" inputmode="numeric"></div>
+<div><label>NPS में नियोक्ता अंशदान 80CCD(2)</label><input id="nps" type="number" inputmode="numeric"></div>
+<div><label>पारिवारिक पेंशन पर कटौती (अधिकतम 25,000)</label><input id="fp" type="number" inputmode="numeric"></div>
+<div><label>गृह सम्पत्ति से आय (किराया आदि)</label><input id="hp" type="number" inputmode="numeric"></div>
+<div><label>अन्य आय (ब्याज, FD आदि)</label><input id="oi" type="number" inputmode="numeric"></div>
+<div><label>धारा 89 की राहत</label><input id="r89" type="number" inputmode="numeric"></div>
+<div><label>अन्य बिलों से आयकर कटौती (बोनस/एरियर आदि)</label><input id="otd" type="number" inputmode="numeric"></div>
+<div><label>अग्रिम कर / अन्य TDS</label><input id="adv" type="number" inputmode="numeric"></div>
+</div>
+<p class="hint">वेतन बिल से कटा आयकर ऊपर तालिका के “आयकर/TDS” कॉलम में भरें।</p></div>
+</div>
+
+<div class="c" id="sheetwrap"><div id="sheet"></div>
+<div class="row noprint"><button onclick="window.print()">प्रिंट करें / PDF बनाएँ</button><button class="s" onclick="clr()">सब कुछ मिटाएँ</button></div>
+<p class="hint noprint">मोबाइल में “प्रिंट” दबाकर “PDF के रूप में सहेजें” चुनें, फिर अपने कार्यालय/DDO को दें। यह गणना सहायक है; अन्तिम निर्णय में आयकर विभाग के नियम मान्य होंगे।</p></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+var M=["मार्च 2026","अप्रैल 2026","मई 2026","जून 2026","जुलाई 2026","अगस्त 2026","सितम्बर 2026","अक्टूबर 2026","नवम्बर 2026","दिसम्बर 2026","जनवरी 2027","फरवरी 2027"];
+var C=["मूल वेतन","DA","HRA","अन्य भत्ते","आयकर/TDS"];
+var ids=["off","nm","pst","pan","qb","qm","qn","qd","qh","arr","ex","nps","fp","hp","oi","r89","otd","adv"];
+var $=function(i){return document.getElementById(i)};
+var n=function(i){var v=parseFloat($(i).value);return isNaN(v)?0:v};
+var f=function(x){return Math.round(x).toLocaleString("en-IN")};
+function build(){var h="<tr><th>माह</th>";C.forEach(function(c){h+="<th>"+c+"</th>"});h+="</tr>";
+M.forEach(function(m,r){h+="<tr><td>"+m+"</td>";C.forEach(function(c,k){h+='<td><input type="number" inputmode="numeric" data-r="'+r+'" data-c="'+k+'"></td>'});h+="</tr>"});
+$("mt").innerHTML=h}
+function cell(r,k){return document.querySelector('[data-r="'+r+'"][data-c="'+k+'"]')}
+function qf(){var b=n("qb"),nb=n("qn")||b,mm=parseInt($("qm").value);
+for(var r=0;r<12;r++){var bs=(r>=mm&&mm<12)?nb:b;cell(r,0).value=bs||"";cell(r,1).value=bs?Math.round(bs*n("qd")/100):"";cell(r,2).value=bs?Math.round(bs*n("qh")/100):""}
+calc()}
+function tv(r,k){var v=parseFloat(cell(r,k).value);return isNaN(v)?0:v}
+function calc(){
+var sal=0,td=0,col=[0,0,0,0],rows="";
+for(var r=0;r<12;r++){var g=0;for(var k=0;k<4;k++){var v=tv(r,k);col[k]+=v;g+=v}sal+=g;var t=tv(r,4);td+=t;
+rows+="<tr><td>"+M[r]+"</td><td class=r>"+f(tv(r,0))+"</td><td class=r>"+f(tv(r,1))+"</td><td class=r>"+f(tv(r,2))+"</td><td class=r>"+f(tv(r,3))+"</td><td class=r>"+f(g)+"</td><td class=r>"+f(t)+"</td></tr>"}
+var arr=n("arr"),gross=sal+arr,ex=n("ex"),rem=gross-ex,std=75000,nps=n("nps"),fp=Math.min(n("fp"),25000);
+var ded=std+nps+fp,net=rem-ded,hp=n("hp"),oi=n("oi"),tx=Math.max(0,net+hp+oi),rd=Math.floor(tx/10)*10;
+var S=[[0,4e5,0],[4e5,8e5,.05],[8e5,12e5,.1],[12e5,16e5,.15],[16e5,2e6,.2],[2e6,24e5,.25],[24e5,1e12,.3]],lb=["₹ 4,00,000 तक","₹ 4,00,001 से ₹ 8,00,000 तक","₹ 8,00,001 से ₹ 12,00,000 तक","₹ 12,00,001 से ₹ 16,00,000 तक","₹ 16,00,001 से ₹ 20,00,000 तक","₹ 20,00,001 से ₹ 24,00,000 तक","₹ 24,00,001 से अधिक"];
+var tax=0,sl="";S.forEach(function(s,i){var a=Math.max(0,Math.min(rd,s[1])-s[0])*s[2];tax+=a;sl+="<tr><td></td><td>"+lb[i]+"</td><td class=r>"+(s[2]?s[2]*100+"%":"शून्य")+"</td><td class=r>"+f(a)+"</td></tr>"});
+var rel=0;if(rd<=12e5)rel=Math.min(tax,60000);else{var e=tax-(rd-12e5);if(e>0)rel=e}
+var af=tax-rel,cess=Math.round(af*.04),tot=af+cess,r89=n("r89"),lia=Math.max(0,tot-r89),paid=td+n("otd")+n("adv"),bal=lia-paid;
+function R(a,b,c){return "<tr><td>"+a+"</td><td>"+b+"</td><td class=r>"+(c===""?"":f(c))+"</td></tr>"}
+var h='<h3>'+($("off").value||"कार्यालय का नाम")+'</h3><h3>आयकर गणना प्रपत्र — वित्तीय वर्ष 2026-27 (नई कर व्यवस्था)</h3>'+
+'<p>नाम: <b>'+($("nm").value||"—")+'</b> &nbsp; पद: <b>'+($("pst").value||"—")+'</b> &nbsp; PAN: <b>'+($("pan").value.toUpperCase()||"—")+'</b></p><br>'+
+'<table>'+R(1,"वित्तीय वर्ष 2026-27 में प्राप्त कुल वेतन (एरियर/बोनस सहित)",gross)+R(2,"घटाएँ: धारा 10(14) के कर-मुक्त भत्ते",ex)+R(3,"शेष",rem)+
+R(4,"स्टैंडर्ड डिडक्शन धारा 16(ia)",std)+R(5,"NPS नियोक्ता अंशदान 80CCD(2)",nps)+R(6,"पारिवारिक पेंशन पर कटौती",fp)+R(7,"कुल कटौती",ded)+R(8,"वेतन से शुद्ध आय (3 − 7)",net)+
+R(9,"गृह सम्पत्ति से आय",hp)+R(10,"अन्य आय",oi)+R(11,"कर योग्य आय",tx)+R(12,"कर योग्य आय (दस के गुणक में) धारा 288A",rd)+'</table>'+
+'<br><table><tr><th></th><th>नई कर व्यवस्था की स्लैब</th><th>दर</th><th>कर</th></tr>'+sl+'</table><br><table>'+
+R(13,"योग आयकर",tax)+R(14,"छूट धारा 87A / मार्जिनल रिलीफ",rel)+R(15,"शेष आयकर",af)+R(16,"उपकर 4% (शिक्षा एवं उच्च शिक्षा)",cess)+R(17,"कुल आयकर",tot)+R(18,"घटाएँ: धारा 89 की राहत",r89)+
+'<tr class=b><td>19</td><td>कुल आयकर देयता</td><td class=r>'+f(lia)+'</td></tr>'+R(20,"वेतन बिल से कटा आयकर (तालिका अनुसार)",td)+R(21,"अन्य बिलों से कटौती",n("otd"))+R(22,"अग्रिम कर / अन्य TDS",n("adv"))+R(23,"कुल आयकर जमा",paid)+
+'<tr class=b><td>24</td><td>'+(bal>0?"शेष आयकर जो काटना है":"अधिक कटौती (वापसी योग्य)")+'</td><td class="r big">'+f(Math.abs(bal))+'</td></tr></table>'+
+'<p style="text-align:left;margin-top:14px"><b>माहवार वेतन विवरण</b></p><table><tr><th>माह</th><th>मूल वेतन</th><th>DA</th><th>HRA</th><th>अन्य</th><th>योग</th><th>आयकर</th></tr>'+rows+
+'<tr class=b><td>योग</td><td class=r>'+f(col[0])+'</td><td class=r>'+f(col[1])+'</td><td class=r>'+f(col[2])+'</td><td class=r>'+f(col[3])+'</td><td class=r>'+f(sal)+'</td><td class=r>'+f(td)+'</td></tr></table>'+
+'<p style="text-align:left;margin-top:8px">घोषणा: उपरोक्त जानकारी मेरी जानकारी में सही है।</p><div class="sig"><span>कर्मचारी के हस्ताक्षर<br>('+($("nm").value||"........")+')</span><span>आहरण एवं वितरण अधिकारी (DDO)</span></div>';
+$("sheet").innerHTML=h;save()}
+function save(){try{var o={};ids.forEach(function(i){o[i]=$(i).value});o.t=[];for(var r=0;r<12;r++){o.t.push([0,1,2,3,4].map(function(k){return cell(r,k).value}))}localStorage.setItem("itx2627",JSON.stringify(o))}catch(e){}}
+function load(){try{var s=localStorage.getItem("itx2627");if(!s)return;var o=JSON.parse(s);ids.forEach(function(i){if(o[i]!==undefined)$(i).value=o[i]});(o.t||[]).forEach(function(a,r){a.forEach(function(v,k){cell(r,k).value=v})})}catch(e){}}
+function clr(){if(!confirm("सारा भरा हुआ डेटा मिट जाएगा। ठीक है?"))return;try{localStorage.removeItem("itx2627")}catch(e){}ids.forEach(function(i){if(i!=="qm")$(i).value=""});$("qm").value="4";document.querySelectorAll("#mt input").forEach(function(x){x.value=""});calc()}
+function parseGA(wb){
+var best=null,S=function(c){return String(c==null?"":c).replace(/\s+/g," ").trim()};
+wb.SheetNames.forEach(function(nm){var a=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:""});
+for(var i=0;i<a.length&&i<40;i++){var t=a[i].map(S);if(t.some(function(c){return /basic\s*pay/i.test(c)})&&t.some(function(c){return /gross/i.test(c)})){if(!best||/ga\s*-?55/i.test(nm))best={a:a,h:i};break}}});
+if(!best)return null;
+var a=best.a,H=a[best.h].map(S),fi=function(re){for(var k=0;k<H.length;k++)if(re.test(H[k]))return k;return -1};
+var cB=fi(/basic/i),cD=fi(/^d\.?\s?a\.?$/i),cH=fi(/h\.?\s?r\.?\s?a/i),cG=fi(/gross/i),cT=fi(/income tax|tds/i),cM=fi(/^month/i);if(cM<0)cM=cB-1;
+var num=function(v){v=parseFloat(v);return isNaN(v)?0:v};
+var out={months:[],arr:0,otd:0,info:{}};
+for(var r=best.h+1;r<a.length;r++){var row=a[r],lb=row[cM],ls=S(lb);
+if(/^total/i.test(ls))break;
+var isM=(typeof lb==="number"&&lb>40000&&lb<70000)||lb instanceof Date;
+if(isM){if(out.months.length<12){var b=num(row[cB]),d=cD>=0?num(row[cD]):0,h=cH>=0?num(row[cH]):0,g=num(row[cG]);out.months.push([b,d,h,Math.max(0,g-b-d-h),cT>=0?num(row[cT]):0])}}
+else if(ls){out.arr+=num(row[cG]);if(cT>=0)out.otd+=num(row[cT])}}
+var top=best.a.slice(0,best.h);
+top.forEach(function(row,ri){row.forEach(function(c,k){var s=S(c);var nx=function(){for(var j=k+1;j<row.length;j++){if(S(row[j]))return S(row[j])}return ""};
+if(/^name\s*:?$/i.test(s))out.info.nm=nx();else if(/^pan\s*:?$/i.test(s))out.info.pan=nx();else if(/^post\s*:?$/i.test(s))out.info.pst=nx().replace(/\s*\(.*\)\s*$/,"");
+else if(!out.info.off&&s.length>12&&!/:/.test(s)&&/office|school|vidyalaya|कार्यालय/i.test(s))out.info.off=s.replace(/^Office of the\s*/i,"")})});
+return out}
+var MN=["january","february","march","april","may","june","july","august","september","october","november","december"];
+function parsePdf(pages){
+var all=[],N=/^-?[\d,]+(\.\d+)?$/;
+pages.forEach(function(it,p){it.forEach(function(i){var s=i.str.replace(/\s+/g," ").trim();if(s&&s!=="RAJ IFMS 3.0")all.push({s:s,x:i.transform[4],y:i.transform[5],p:p})})});
+if(!all.length)return null;
+var by=function(a,b){return a.x-b.x},f1=function(re){return all.filter(function(i){return re.test(i.s)})[0]};
+var info={},p0=all.filter(function(i){return i.p===0});
+function rt(l,a,b){var h=p0.filter(function(i){return i.s===l})[0];if(!h)return "";return p0.filter(function(i){return Math.abs(i.y-h.y)<4&&i.x>=a&&i.x<b}).sort(by).map(function(i){return i.s}).join(" ")}
+info.nm=rt("Employee Name",120,440);info.pst=rt("Designation",120,440).split("(")[0].trim();
+var o=f1(/^Office Name\s*:/);if(o)info.off=o.s.replace(/^Office Name\s*:\s*/,"");
+var pn=f1(/^[A-Z]{5}\d{4}[A-Z]$/);if(pn)info.pan=pn.s;
+var hx=function(re,d){var h=f1(re);return h?h.x:d};
+var gH=hx(/^Gross$/,471),dH=hx(/^-+Deductions-+$/,535),aH=hx(/^-+Allowances-+$/,273),tH=hx(/^Total$/,724),nH=hx(/^Net$/,779);
+var B={a0:aH-25,g0:gH-30,d0:dH-20,t0:tH-15,n0:(tH+nH)/2};
+var cut={};all.forEach(function(i){if(/^Total Allowances/.test(i.s)&&cut[i.p]===undefined)cut[i.p]=i.y+6});
+var body=all.filter(function(i){return i.y<530&&i.y>40&&!(cut[i.p]!==undefined&&i.y<=cut[i.p])});
+var blocks=[],prev=null;
+pages.forEach(function(_,p){var it=body.filter(function(i){return i.p===p});
+var ms=it.filter(function(i){return i.x<80&&MN.indexOf(i.s.toLowerCase())>=0}),mine=[];
+ms.forEach(function(m){var b={m:MN.indexOf(m.s.toLowerCase()),y:m.y,it:[]};blocks.push(b);mine.push(b)});
+it.forEach(function(i){var c=mine.filter(function(b){return b.y+6>=i.y}).sort(function(a,b){return a.y-b.y})[0];
+if(c)c.it.push(i);else if(prev)prev.it.push(i)});
+if(mine.length)prev=mine[mine.length-1]});
+function pair(L,A){var m={};A.forEach(function(a,k){m[k]=[]});L.forEach(function(l){var best=-1,bd=99;A.forEach(function(a,k){var dx=a.x-l.x,dy=Math.abs(a.y-l.y);if(dx>0&&dx<100&&dy<=10&&dy<bd){bd=dy;best=k}});if(best>=0)m[best].push(l)});
+return A.map(function(a,k){return{l:m[k].sort(function(x,y){return y.y-x.y}).map(function(x){return x.s}).join(" "),v:parseFloat(a.s.replace(/,/g,""))}})}
+var out={months:[],arr:0,otd:0,info:info,gross:0},seen={};
+blocks.forEach(function(b){var it=b.it,inb=function(i,a,c){return i.x>=a&&i.x<c};
+var typ=it.filter(function(i){return inb(i,90,150)&&!N.test(i.s)}).sort(function(a,c){return c.y-a.y}).map(function(i){return i.s}).join(" ");
+var gi=it.filter(function(i){return inb(i,B.g0,B.d0)&&N.test(i.s)})[0],g=gi?parseFloat(gi.s.replace(/,/g,"")):0;
+var al=pair(it.filter(function(i){return inb(i,B.a0,B.g0)&&!N.test(i.s)}),it.filter(function(i){return inb(i,B.a0,B.g0)&&N.test(i.s)}));
+var dd=pair(it.filter(function(i){return inb(i,B.d0,B.t0)&&!N.test(i.s)}),it.filter(function(i){return inb(i,B.d0,B.t0)&&N.test(i.s)}));
+var sm=function(L,re){return L.reduce(function(t,x){return re.test(x.l)?t+x.v:t},0)};
+var tds=sm(dd,/income|tax|tds|^it$/i);out.gross+=g;
+if(/regular/i.test(typ)){var i=(b.m-2+12)%12,r=out.months[i]||[0,0,0,0,0];
+var ba=sm(al,/basic/i),da=sm(al,/^da$|dearness/i),hr=sm(al,/hra|house/i);
+out.months[i]=[r[0]+ba,r[1]+da,r[2]+hr,r[3]+Math.max(0,g-ba-da-hr),r[4]+tds]}
+else{out.arr+=g;out.otd+=tds}});
+for(var k=0;k<12;k++)if(!out.months[k])out.months[k]=[0,0,0,0,0];
+out.n=blocks.filter(function(b){return 1}).length;
+var tl=f1(/^Total Allowances:$/);if(tl){var c=all.filter(function(i){return i.p===tl.p&&Math.abs(i.y-tl.y)<3&&i.x>tl.x&&N.test(i.s)}).sort(by)[0];if(c)out.claimed=parseFloat(c.s.replace(/,/g,""))}
+return out}
+function upPdf(fl){var m=$("um");
+if(typeof pdfjsLib==="undefined"){m.textContent="PDF पढ़ने वाला टूल लोड नहीं हुआ। इंटरनेट जाँचकर पेज दोबारा खोलें।";return}
+m.textContent="PDF पढ़ी जा रही है…";
+var fr=new FileReader();fr.onload=function(){
+pdfjsLib.getDocument({data:new Uint8Array(fr.result),isEvalSupported:false}).promise.then(function(d){
+var ps=[],k=Promise.resolve();
+for(var i=1;i<=d.numPages;i++)(function(n){k=k.then(function(){return d.getPage(n).then(function(pg){return pg.getTextContent()}).then(function(t){ps.push(t.items)})})})(i);
+return k.then(function(){return ps})}).then(function(ps){
+var o=parsePdf(ps);
+if(!o||!o.gross){m.textContent="इस PDF में GA55 का वेतन विवरण नहीं मिला (स्कैन/फोटो वाली PDF नहीं चलेगी)। नीचे हाथ से भर सकते हैं।";return}
+o.months.forEach(function(a,r){a.forEach(function(v,k){cell(r,k).value=v||""})});
+var I=o.info;["off","nm","pst","pan"].forEach(function(i){if(I[i])$(i).value=I[i]});
+$("arr").value=o.arr||"";$("otd").value=o.otd||"";calc();
+m.textContent=(o.claimed&&Math.abs(o.claimed-o.gross)<2)?"✔ वेतन, एरियर/बोनस और आयकर कटौती भर दी गई। PDF का कुल योग (₹ "+f(o.claimed)+") मिल गया। फिर भी नीचे एक बार जाँच लें।":"⚠ भर दिया गया है, पर PDF का कुल योग मेल नहीं खाया"+(o.claimed?" (PDF: ₹ "+f(o.claimed)+", पढ़ा: ₹ "+f(o.gross)+")":"")+"। नीचे की तालिका ध्यान से जाँचें।"
+}).catch(function(){m.textContent="PDF पढ़ने में समस्या आई। नीचे हाथ से भर सकते हैं।"})};
+fr.readAsArrayBuffer(fl)}
+function up(inp){var fl=inp.files[0],m=$("um");if(!fl)return;
+if(/\.pdf$/i.test(fl.name)){upPdf(fl);return}
+if(typeof XLSX==="undefined"){m.textContent="फ़ाइल पढ़ने वाला टूल लोड नहीं हुआ। इंटरनेट जाँचकर पेज दोबारा खोलें।";return}
+var fr=new FileReader();fr.onload=function(){try{var o=parseGA(XLSX.read(fr.result,{type:"array"}));
+if(!o||!o.months.length){m.textContent="इस फ़ाइल में GA55 का वेतन विवरण नहीं मिला (“Basic Pay” और “Gross” वाला शीर्ष चाहिए)। नीचे हाथ से भर सकते हैं।";return}
+o.months.forEach(function(a,r){a.forEach(function(v,k){cell(r,k).value=v||""})});
+for(var r=o.months.length;r<12;r++)for(var k=0;k<5;k++)cell(r,k).value="";
+var I=o.info;["off","nm","pst","pan"].forEach(function(i){if(I[i])$(i).value=I[i]});
+$("arr").value=o.arr||"";$("otd").value=o.otd||"";calc();
+m.textContent="✔ "+o.months.length+" माह का वेतन, एरियर/बोनस और आयकर कटौती भर दी गई। कृपया नीचे जाँच लें"+(o.months.length<12?" (12 में से "+o.months.length+" माह ही मिले, बाकी हाथ से भरें)":"")+"।"}
+catch(e){m.textContent="फ़ाइल पढ़ने में समस्या आई। नीचे हाथ से भर सकते हैं।"}};
+fr.readAsArrayBuffer(fl)}
+try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
+build();load();calc();
+document.addEventListener("input",calc);
+</script>
+</body>
+</html>
